@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Liaxon Admin{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1c1a6e;--blue:#0a7ac4;--bg:#f2f7fd;--line:#dbe6f4}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif;background:var(--bg);color:#1b1b3a}
+a{color:var(--blue);text-decoration:none}
+.top{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 28px}
+.top b{font-size:18px}.top a{color:#fff;margin-left:20px;font-size:14px}
+.wrap{max-width:1100px;margin:28px auto;padding:0 20px}
+.stats{display:flex;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.stat{background:#fff;border-radius:18px;padding:16px 24px;box-shadow:0 6px 18px rgba(28,26,110,.08);min-width:150px}
+.stat span{display:block;font-size:28px;font-weight:700;color:var(--navy)}
+.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 6px 18px rgba(28,26,110,.08)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{color:#58588a;font-weight:500}tr.unread td{font-weight:600}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 20px;font:500 14px Poppins;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.btn.red{background:#c0392b}
+input[type=text],input[type=password],input[type=search]{padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;font:14px Poppins;width:100%}
+.flash{background:#e8f1ff;border-left:4px solid var(--blue);padding:10px 16px;border-radius:8px;margin-bottom:16px}
+.bar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}.bar form{flex:1;display:flex;gap:10px;min-width:240px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--blue);margin-right:6px}
+.empty{padding:40px;text-align:center;color:#58588a}
+</style></head><body>
+{% block body %}{% endblock %}
+</body></html>

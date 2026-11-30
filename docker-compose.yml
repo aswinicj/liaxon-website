@@ -1,0 +1,12 @@
+services:
+  liaxon:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      SECRET_KEY: change-this-long-random-string
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ChangeMe@123
+    volumes: ["liaxon_data:/data"]
+    restart: always
+volumes:
+  liaxon_data:

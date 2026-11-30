@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}{% block title %}Dashboard - Liaxon Admin{% endblock %}
+{% block body %}
+<div class="top"><b>Liaxon Admin</b><div><a href="/" target="_blank">View website</a><a href="{{ url_for('admin.export') }}">Export CSV</a><a href="{{ url_for('admin.logout') }}">Logout</a></div></div>
+<div class="wrap">
+ <div class="stats"><div class="stat"><span>{{ stats.total }}</span>Total messages</div><div class="stat"><span>{{ stats.unread }}</span>Unread</div></div>
+ {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+ <div class="bar">
+  <form method="get"><input type="search" name="q" value="{{ q }}" placeholder="Search name, email or message"><input type="hidden" name="filter" value="{{ flt }}"><button class="btn">Search</button></form>
+  <a class="btn {{ '' if flt=='all' else 'ghost' }}" href="?filter=all">All</a>
+  <a class="btn {{ '' if flt=='unread' else 'ghost' }}" href="?filter=unread">Unread</a>
+ </div>
+ <div class="card" style="overflow-x:auto">
+ {% if rows %}
+ <table><tr><th>Date</th><th>Name</th><th>Email</th><th>Topic</th><th>Message</th><th></th></tr>
+ {% for r in rows %}
+  <tr class="{{ '' if r.is_read else 'unread' }}">
+   <td>{{ r.created_at }}</td>
+   <td>{% if not r.is_read %}<span class="dot"></span>{% endif %}{{ r.name }}</td>
+   <td>{{ r.email }}</td><td>{{ r.topic }}</td>
+   <td>{{ r.message[:60] }}{{ '…' if r.message|length > 60 }}</td>
+   <td><a href="{{ url_for('admin.message', mid=r.id) }}">Open</a></td></tr>
+ {% endfor %}</table>
+ {% else %}<div class="empty">No messages yet. Submissions from the website contact form will appear here.</div>{% endif %}
+ </div>
+</div>
+{% endblock %}

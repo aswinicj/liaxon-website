@@ -1,0 +1,51 @@
+/* ---------- scroll reveal ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+.reveal:not(.in){opacity:0}
+.reveal.in{animation-duration:.85s;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-delay:var(--d,0ms);animation-fill-mode:backwards}
+.reveal.in.up{animation-name:rise}
+.reveal.in.left{animation-name:slideL}
+.reveal.in.right{animation-name:slideR}
+.reveal.in.zoom{animation-name:zoom}
+
+/* ---------- page + hero entrance ---------- */
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@keyframes drop{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes bob{50%{transform:translateX(9px)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.page{animation:pageIn .5s ease}
+.nav{animation:drop .7s cubic-bezier(.2,.7,.2,1)}
+.hero-text>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+.hero-text>:nth-child(1){animation-delay:.1s}.hero-text>:nth-child(2){animation-delay:.22s}.hero-text>:nth-child(3){animation-delay:.34s}
+.hero-text>:nth-child(4){animation-delay:.46s}.hero-text>:nth-child(5){animation-delay:.58s}
+.hero-img{animation:zoom 1.1s .25s cubic-bezier(.2,.7,.2,1) backwards}
+.frame{animation:float 6s ease-in-out 1.3s infinite}
+.swirl path{stroke-dasharray:1;animation:draw 2.4s .8s ease-out backwards}
+.chev{animation:bob 1.8s ease-in-out infinite}
+.vdots i.on,.dots i.on{animation:pulse 2s ease-in-out infinite}
+
+/* ---------- hover motion ---------- */
+.blob{transition:border-radius .7s ease,transform .4s ease,box-shadow .4s ease}
+.blob:hover{transform:translateY(-8px);box-shadow:0 20px 34px rgba(28,26,110,.35)}
+.b0:hover{border-radius:54% 46% 44% 56%/44% 56% 44% 56%}
+.b1:hover{border-radius:44% 56% 52% 48%/54% 40% 60% 46%}
+.b2:hover{border-radius:56% 44% 46% 54%/40% 56% 44% 60%}
+.ccard,.vcard{transition:transform .35s ease,box-shadow .35s ease}
+.ccard:hover,.vcard:hover{transform:translateY(-7px);box-shadow:8px 16px 22px rgba(28,26,110,.32)}
+.learn{transition:transform .25s ease,background .25s,color .25s}.learn:hover{transform:translateX(4px);background:var(--lav)}
+.btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease}
+.btn.solid:hover{box-shadow:0 10px 20px rgba(28,26,110,.35)}.btn.outline:hover{background:var(--navy);color:#fff}
+.btn svg{transition:transform .25s ease}.btn:hover svg{transform:translateX(4px)}
+.avatar{transition:transform .5s ease,border-radius .6s ease}
+.person:hover .avatar{transform:scale(1.06);border-radius:50%}
+.send input,.send textarea{transition:box-shadow .25s,border-color .25s,transform .25s}
+.send input:focus,.send textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,122,196,.25);transform:translateY(-2px)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.reveal:not(.in){opacity:1!important}
+}

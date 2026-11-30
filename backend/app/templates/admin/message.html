@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}{% block title %}Message - Liaxon Admin{% endblock %}
+{% block body %}
+<div class="top"><b>Liaxon Admin</b><div><a href="{{ url_for('admin.dashboard') }}">&larr; All messages</a><a href="{{ url_for('admin.logout') }}">Logout</a></div></div>
+<div class="wrap" style="max-width:760px"><div class="card">
+ <h2 style="margin-top:0;color:var(--navy)">{{ m.name }}</h2>
+ <p style="color:#58588a;font-size:14px;line-height:1.8">
+  <b>Email:</b> <a href="mailto:{{ m.email }}">{{ m.email }}</a><br>
+  {% if m.phone %}<b>Phone:</b> {{ m.phone }}<br>{% endif %}
+  <b>Topic:</b> {{ m.topic }}<br><b>Received:</b> {{ m.created_at }}</p>
+ <div style="background:var(--bg);border-radius:14px;padding:18px;white-space:pre-wrap;line-height:1.7">{{ m.message }}</div>
+ <div style="display:flex;gap:10px;margin-top:20px">
+  <a class="btn" href="mailto:{{ m.email }}">Reply by email</a>
+  <form method="post" action="{{ url_for('admin.toggle', mid=m.id) }}"><button class="btn ghost">Mark as {{ 'unread' if m.is_read else 'read' }}</button></form>
+  <form method="post" action="{{ url_for('admin.delete', mid=m.id) }}" onsubmit="return confirm('Delete this message?')"><button class="btn red">Delete</button></form>
+ </div></div></div>
+{% endblock %}
